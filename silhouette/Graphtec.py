@@ -1594,7 +1594,8 @@ Alternatively, you can add yourself to group 'lp' and logout/login.""" % (self.h
       #  if resp != "    1\x03":
       #    break;
 
-      resp = self.read(timeout=40000) ## Allow 20s for reply...
+      # A search over a large sheet, such as tabloid, can take more than 40 s.
+      resp = self.read(timeout=120000) ## Allow 120 s for reply
       if resp != b"    0\x03":
         raise ValueError("Couldn't find registration marks. %s" % str(resp))
 
