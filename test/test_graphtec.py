@@ -21,6 +21,8 @@ class RegistrationMarkSettingsTest(unittest.TestCase):
     def test_regmark_size_commands(self):
         # The helpers do not use the device, so skip the USB probe.
         dev = SilhouetteCameo.__new__(SilhouetteCameo)
+        # __del__ closes the command transcript, which __init__ sets.
+        dev.commands = None
         # The defaults give the commands that were hardcoded before.
         self.assertEqual(dev.regmark_length_mm_cmd(20.0), "TB51,400")
         self.assertEqual(dev.regmark_thickness_mm_cmd(0.5), "TB53,10")
