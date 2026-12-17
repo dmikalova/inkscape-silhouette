@@ -98,6 +98,9 @@
       <param name="reglength" type="float" min="0.0" max="10000" gui-text="Y mark to mark distance [mm]">0</param>
       <label indent="2">Distance between registration mark edges</label>
       <label indent="2">Note: If width and length spacing is zero, then it is calculated from Regmark layer or current document size.</label>
+      <param name="regmarklength" type="float" min="5.0" max="50.0" precision="2" gui-text="Registration mark length [mm]">20</param>
+      <param name="regmarkthickness" type="float" min="0.1" max="2.0" precision="2" gui-text="Registration mark thickness [mm]">0.5</param>
+      <label indent="2">The size of the printed marks. Silhouette Studio prints 20 mm long, 0.5 mm thick marks.</label>
     </page>
 
     <page name='advanced' gui-text='Advanced'>
