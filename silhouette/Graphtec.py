@@ -1492,7 +1492,7 @@ Alternatively, you can add yourself to group 'lp' and logout/login.""" % (self.h
   def plot(self, mediawidth=210.0, mediaheight=297.0, margintop=None,
            marginleft=None, pathlist=None, offset=None, bboxonly=False,
            end_paper_offset=0, endposition='below', regmark=False, regsearch=False,
-           regwidth=180, reglength=230, regoriginx=15.0, regoriginy=20.0, quadregmarks=False, regmarklength=20.0, regmarkthickness=0.5, regsearchmargin=10.0, skip_init=False, skip_reset=False):
+           regwidth=180, reglength=230, regoriginx=15.0, regoriginy=20.0, quadregmarks=False, regmarklength=20.0, regmarkthickness=0.5, regsearchmarginx=10.0, regsearchmarginy=10.0, skip_init=False, skip_reset=False):
     """plot sends the pathlist to the device (real or dummy) and computes the
        bounding box of the pathlist, which is returned.
 
@@ -1518,8 +1518,8 @@ Alternatively, you can add yourself to group 'lp' and logout/login.""" % (self.h
                 Default 20, the Silhouette Studio default.
        regmarkthickness: [mm] line thickness of the printed registration marks.
                 Default 0.5.
-       regsearchmargin: [mm] how far above and left of the first registration
-                mark the automatic search starts. Default 10.
+       regsearchmarginx, regsearchmarginy: [mm] how far left of and above the
+                first registration mark the automatic search starts. Default 10.
        Example: The letter Y (20mm tall, 9mm wide) can be generated with
                 pathlist=[[(0,0),(4.5,10),(4.5,20)],[(9,0),(4.5,10)]]
     """
@@ -1582,9 +1582,9 @@ Alternatively, you can add yourself to group 'lp' and logout/login.""" % (self.h
 
       if regsearch:
         # automatic regmark test
-        # start the search regsearchmargin above and left of the first mark
-        searchtop = max(regoriginy - regsearchmargin, 0)
-        searchleft = max(regoriginx - regsearchmargin, 0)
+        # start the search left of and above the first mark by the margins
+        searchtop = max(regoriginy - regsearchmarginy, 0)
+        searchleft = max(regoriginx - regsearchmarginx, 0)
         if quadregmarks:
           self.send_command(self.automatic_quad_regmark_test_mm_cmd(reglength, regwidth, searchtop, searchleft))
         else:
