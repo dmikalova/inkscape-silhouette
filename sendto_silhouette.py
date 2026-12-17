@@ -338,6 +338,9 @@ class SendtoSilhouette(EffectExtension):
         pars.add_argument("--regmarkthickness",
                 type = float, dest = "regmarkthickness", default = 0.5,
                 help="Line thickness of the printed registration marks [mm]")
+        pars.add_argument("--regsearchmargin",
+                type = float, dest = "regsearchmargin", default = 10.0,
+                help="Start the automatic search this far above and left of the first registration mark [mm]")
         pars.add_argument("-e", "--endposition", "--end-postition",
                 "--end_position", choices=("start", "below"),
                 dest = "endposition", default = "below", help="Position of head after cutting: start or below")
@@ -1265,6 +1268,7 @@ class SendtoSilhouette(EffectExtension):
                     quadregmarks=self.options.quadregmarks,
                     regmarklength=self.options.regmarklength,
                     regmarkthickness=self.options.regmarkthickness,
+                    regsearchmargin=self.options.regsearchmargin,
                     regwidth=self.reg_width,
                     reglength=self.reg_length,
                     regoriginx=self.reg_origin_X,
@@ -1292,6 +1296,7 @@ class SendtoSilhouette(EffectExtension):
             quadregmarks=self.options.quadregmarks,
             regmarklength=self.options.regmarklength,
             regmarkthickness=self.options.regmarkthickness,
+            regsearchmargin=self.options.regsearchmargin,
             regwidth=self.reg_width,
             reglength=self.reg_length,
             regoriginx=self.reg_origin_X,
