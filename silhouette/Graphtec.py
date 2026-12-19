@@ -1384,6 +1384,14 @@ Alternatively, you can add yourself to group 'lp' and logout/login.""" % (self.h
     """ TB124,h,w,t,l """
     return "TB124,%d,%d,%d,%d" % (_mm_2_SU(height), _mm_2_SU(width), _mm_2_SU(top), _mm_2_SU(left))
 
+  def regmark_length_mm_cmd(self, length):
+    """ TB51,l: the length of each arm of the registration marks """
+    return "TB51,%d" % _mm_2_SU(length)
+
+  def regmark_thickness_mm_cmd(self, thickness):
+    """ TB53,t: the line thickness of the registration marks """
+    return "TB53,%d" % _mm_2_SU(thickness)
+
   def manual_regmark_mm_cmd(self, height, width):
     """ TB23,h,w """
     return "TB23,%d,%d" % (_mm_2_SU(height), _mm_2_SU(width))
@@ -1495,7 +1503,7 @@ Alternatively, you can add yourself to group 'lp' and logout/login.""" % (self.h
   def plot(self, mediawidth=210.0, mediaheight=297.0, margintop=None,
            marginleft=None, pathlist=None, offset=None, bboxonly=False,
            end_paper_offset=0, endposition='below', regmark=False, regsearch=False,
-           regwidth=180, reglength=230, regoriginx=15.0, regoriginy=20.0, quadregmarks=False, skip_init=False, skip_reset=False):
+           regwidth=180, reglength=230, regoriginx=15.0, regoriginy=20.0, quadregmarks=False, regmarklength=20.0, regmarkthickness=0.5, skip_init=False, skip_reset=False):
     """plot sends the pathlist to the device (real or dummy) and computes the
        bounding box of the pathlist, which is returned.
 
@@ -1517,6 +1525,10 @@ Alternatively, you can add yourself to group 'lp' and logout/login.""" % (self.h
        endposition: Default 'below': The media is moved to a position below the actual cut (so another
                 can be started without additional steps, also good for using the cross-cutter).
                 'start': The media is returned to the position where the cut started.
+       regmarklength: [mm] length of each arm of the printed registration marks.
+                Default 20, the Silhouette Studio default.
+       regmarkthickness: [mm] line thickness of the printed registration marks.
+                Default 0.5.
        Example: The letter Y (20mm tall, 9mm wide) can be generated with
                 pathlist=[[(0,0),(4.5,10),(4.5,20)],[(9,0),(4.5,10)]]
     """
@@ -1573,8 +1585,8 @@ Alternatively, you can add yourself to group 'lp' and logout/login.""" % (self.h
       self.send_command("TB50,0") #only with registration (it was TB50,1), landscape mode
       self.send_command("TB99")
       self.send_command("TB52,2")     #type of regmarks: 0='Original,SD', 2='Cameo,Portrait'
-      self.send_command("TB51,400")   # length of regmarks
-      self.send_command("TB53,10")    # width of regmarks
+      self.send_command(self.regmark_length_mm_cmd(regmarklength))
+      self.send_command(self.regmark_thickness_mm_cmd(regmarkthickness))
       self.send_command("TB55,1")
 
       if regsearch:

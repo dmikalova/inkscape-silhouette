@@ -332,6 +332,12 @@ class SendtoSilhouette(EffectExtension):
                 type = float, dest = "regoriginx", default = 0.0, help="X mark origin from left [mm]")
         pars.add_argument("--rego-y", "--regoriginy",
                 type = float, dest = "regoriginy", default = 0.0, help="X mark origin from top [mm]")
+        pars.add_argument("--regmarklength",
+                type = float, dest = "regmarklength", default = 20.0,
+                help="Length of each arm of the printed registration marks [mm]")
+        pars.add_argument("--regmarkthickness",
+                type = float, dest = "regmarkthickness", default = 0.5,
+                help="Line thickness of the printed registration marks [mm]")
         pars.add_argument("-e", "--endposition", "--end-postition",
                 "--end_position", choices=("start", "below"),
                 dest = "endposition", default = "below", help="Position of head after cutting: start or below")
@@ -1257,6 +1263,8 @@ class SendtoSilhouette(EffectExtension):
                     regmark=self.options.regmark,
                     regsearch=self.options.regsearch,
                     quadregmarks=self.options.quadregmarks,
+                    regmarklength=self.options.regmarklength,
+                    regmarkthickness=self.options.regmarkthickness,
                     regwidth=self.reg_width,
                     reglength=self.reg_length,
                     regoriginx=self.reg_origin_X,
@@ -1282,6 +1290,8 @@ class SendtoSilhouette(EffectExtension):
             regmark=self.options.regmark,
             regsearch=self.options.regsearch,
             quadregmarks=self.options.quadregmarks,
+            regmarklength=self.options.regmarklength,
+            regmarkthickness=self.options.regmarkthickness,
             regwidth=self.reg_width,
             reglength=self.reg_length,
             regoriginx=self.reg_origin_X,
